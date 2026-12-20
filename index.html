@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Kanban</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>Todo Kanban</h1>
+      <button id="theme-toggle" type="button">🌙 Sombre</button>
+    </div>
+    <form id="task-form" autocomplete="off">
+      <input type="text" id="task-title" placeholder="Titre de la tâche" required />
+      <input type="text" id="task-text" placeholder="Description" />
+      <select id="task-status">
+        <option value="todo">À faire</option>
+        <option value="doing">En cours</option>
+        <option value="done">Terminé</option>
+      </select>
+      <select id="task-priority" title="Priorité">
+        <option value="low">Basse</option>
+        <option value="medium" selected>Moyenne</option>
+        <option value="high">Haute</option>
+      </select>
+      <button type="submit">Ajouter</button>
+    </form>
+    <p id="error-banner" class="error hidden"></p>
+  </header>
+
+  <main class="board">
+    <section class="column" data-status="todo">
+      <h2>À faire</h2>
+      <div class="dropzone" data-status="todo"></div>
+    </section>
+    <section class="column" data-status="doing">
+      <h2>En cours</h2>
+      <div class="dropzone" data-status="doing"></div>
+    </section>
+    <section class="column" data-status="done">
+      <h2>Terminé</h2>
+      <div class="dropzone" data-status="done"></div>
+    </section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

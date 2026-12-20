@@ -1,0 +1,12 @@
+{
+  "name": "todo-kanban",
+  "version": "1.0.0",
+  "description": "Application Todo Kanban - Projet fil rouge CIN1",
+  "scripts": {
+    "api": "json-server --watch db.json --port 3000",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}

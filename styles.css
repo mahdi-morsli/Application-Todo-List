@@ -1,0 +1,205 @@
+/* ============================================================================
+   styles.css
+   Variables CSS pour gérer le thème clair / sombre via [data-theme].
+   ============================================================================ */
+
+:root[data-theme="light"] {
+  --bg: #f4f5f7;
+  --header-bg: #0079bf;
+  --header-fg: #ffffff;
+  --column-bg: #ebecf0;
+  --column-title: #5e6c84;
+  --card-bg: #ffffff;
+  --card-fg: #172b4d;
+  --card-text: #5e6c84;
+  --card-shadow: rgba(9, 30, 66, 0.25);
+  --btn-border: #dfe1e6;
+  --btn-hover: #f4f5f7;
+  --primary: #5aac44;
+  --primary-hover: #519839;
+  --error-bg: #ffebe6;
+  --error-fg: #bf2600;
+  --dropzone-hover: #d8dde6;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1d2125;
+  --header-bg: #1f2933;
+  --header-fg: #e6e8ec;
+  --column-bg: #282e33;
+  --column-title: #9fadbc;
+  --card-bg: #333a40;
+  --card-fg: #e6e8ec;
+  --card-text: #9fadbc;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --btn-border: #4a5258;
+  --btn-hover: #3d454b;
+  --primary: #4caf50;
+  --primary-hover: #43a047;
+  --error-bg: #4a1f1f;
+  --error-fg: #ff9999;
+  --dropzone-hover: #3a4148;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--card-fg);
+  transition: background 0.2s, color 0.2s;
+}
+
+header {
+  background: var(--header-bg);
+  color: var(--header-fg);
+  padding: 1rem 2rem;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.header-top h1 { margin: 0; }
+
+#theme-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--header-fg);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#theme-toggle:hover { background: rgba(255, 255, 255, 0.25); }
+
+#task-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#task-form input,
+#task-form select,
+#task-form button {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+#task-form input { flex: 1; min-width: 150px; }
+
+#task-form button {
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#task-form button:hover { background: var(--primary-hover); }
+
+.error {
+  background: var(--error-bg);
+  color: var(--error-fg);
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  border-radius: 4px;
+}
+
+.hidden { display: none; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1rem 2rem;
+}
+
+.column {
+  background: var(--column-bg);
+  border-radius: 8px;
+  padding: 0.75rem;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.column h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--column-title);
+}
+
+.dropzone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 100px;
+}
+
+.dropzone.drag-over {
+  background: var(--dropzone-hover);
+  border-radius: 4px;
+  outline: 2px dashed var(--header-bg);
+}
+
+.task-card {
+  background: var(--card-bg);
+  color: var(--card-fg);
+  border-radius: 4px;
+  padding: 0.75rem;
+  box-shadow: 0 1px 0 var(--card-shadow);
+  cursor: grab;
+  border-left: 4px solid transparent;
+}
+
+/* Couleur de bordure selon la priorité (bonus) */
+.task-card[data-priority="high"]   { border-left-color: #e53935; }
+.task-card[data-priority="medium"] { border-left-color: #fb8c00; }
+.task-card[data-priority="low"]    { border-left-color: #43a047; }
+
+.task-card:active { cursor: grabbing; }
+.task-card.dragging { opacity: 0.4; }
+
+.task-card h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+}
+
+.task-card p {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  color: var(--card-text);
+}
+
+.task-card .actions {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.task-card button {
+  background: transparent;
+  color: var(--card-fg);
+  border: 1px solid var(--btn-border);
+  border-radius: 3px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.task-card button:hover { background: var(--btn-hover); }
+.task-card button.delete:hover { background: var(--error-bg); color: var(--error-fg); }
+
+@media (max-width: 768px) {
+  .board { grid-template-columns: 1fr; }
+  .header-top { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+}
